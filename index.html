@@ -1,0 +1,495 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Kejutan untuk Inang</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Arial', sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            overflow-x: hidden;
+            overflow-y: auto;
+        }
+
+        .container {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            position: relative;
+            padding: 20px;
+        }
+
+        .initial-screen {
+            text-align: center;
+            color: white;
+            animation: fadeIn 2s ease-in;
+        }
+
+        .initial-screen h1 {
+            font-size: clamp(2rem, 5vw, 3rem);
+            margin-bottom: 2rem;
+            text-shadow: 0 0 20px rgba(255,255,255,0.5);
+        }
+
+        .surprise-btn {
+            background: linear-gradient(45deg, #ff6b6b, #ee5a52);
+            border: none;
+            padding: 15px 30px;
+            font-size: clamp(1rem, 3vw, 1.5rem);
+            color: white;
+            border-radius: 50px;
+            cursor: pointer;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.3);
+            transition: all 0.3s ease;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            font-weight: bold;
+            touch-action: manipulation;
+            -webkit-tap-highlight-color: transparent;
+        }
+
+        .surprise-btn:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 15px 40px rgba(0,0,0,0.4);
+            background: linear-gradient(45deg, #ee5a52, #ff6b6b);
+        }
+
+        .birthday-content {
+            display: none;
+            text-align: center;
+            color: white;
+            max-width: 90%;
+            width: 100%;
+            max-width: 800px;
+            padding: 30px 20px;
+            background: rgba(255,255,255,0.1);
+            border-radius: 20px;
+            backdrop-filter: blur(10px);
+            box-shadow: 0 20px 60px rgba(0,0,0,0.3);
+            border: 1px solid rgba(255,255,255,0.2);
+            margin: 20px auto;
+        }
+
+        .birthday-title {
+            font-size: clamp(2.5rem, 8vw, 4rem);
+            margin-bottom: 30px;
+            background: linear-gradient(45deg, #ffd700, #ffed4e);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            animation: glow 2s ease-in-out infinite alternate;
+            line-height: 1.2;
+        }
+
+        .birthday-message {
+            font-size: clamp(1rem, 2.5vw, 1.3rem);
+            line-height: 1.8;
+            margin-bottom: 30px;
+            text-shadow: 0 2px 10px rgba(0,0,0,0.5);
+        }
+
+        .birthday-emojis {
+            font-size: clamp(1.5rem, 4vw, 2rem);
+            margin: 20px 0;
+            animation: bounce 1s infinite;
+        }
+
+        .confetti {
+            position: absolute;
+            width: 10px;
+            height: 10px;
+            background: #ffd700;
+            animation: confetti-fall 3s linear infinite;
+        }
+
+        .balloons {
+            position: absolute;
+            font-size: clamp(2rem, 5vw, 3rem);
+            animation: float 3s ease-in-out infinite;
+            z-index: 1;
+        }
+
+        /* Responsive Design */
+        @media (max-width: 768px) {
+            .container {
+                padding: 10px;
+            }
+            
+            .birthday-content {
+                padding: 20px 15px;
+                margin: 10px;
+            }
+            
+            .music-btn {
+                display: block;
+                width: 80%;
+                margin: 10px auto;
+                padding: 15px;
+            }
+            
+            .balloons {
+                display: none; /* Hide balloons on mobile for better performance */
+            }
+        }
+
+        @media (max-width: 480px) {
+            .birthday-message {
+                font-size: 1rem;
+                line-height: 1.6;
+            }
+            
+            .surprise-btn {
+                padding: 12px 24px;
+                font-size: 1rem;
+            }
+        }
+
+        /* Smooth scrolling */
+        html {
+            scroll-behavior: smooth;
+        }
+
+        /* Touch improvements */
+        * {
+            -webkit-touch-callout: none;
+            -webkit-user-select: none;
+            -khtml-user-select: none;
+            -moz-user-select: none;
+            -ms-user-select: none;
+            user-select: none;
+        }
+
+        .birthday-message {
+            -webkit-user-select: text;
+            -moz-user-select: text;
+            -ms-user-select: text;
+            user-select: text;
+        }
+
+        .music-btn {
+            background: linear-gradient(45deg, #4CAF50, #45a049);
+            border: none;
+            padding: 12px 24px;
+            font-size: clamp(0.9rem, 2.5vw, 1.2rem);
+            color: white;
+            border-radius: 25px;
+            cursor: pointer;
+            margin: 10px 5px;
+            transition: all 0.3s ease;
+            touch-action: manipulation;
+            -webkit-tap-highlight-color: transparent;
+        }
+
+        .music-btn:hover {
+            transform: scale(1.05);
+            box-shadow: 0 5px 15px rgba(0,0,0,0.3);
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(50px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        @keyframes glow {
+            from { text-shadow: 0 0 20px #ffd700; }
+            to { text-shadow: 0 0 30px #ffd700, 0 0 40px #ffd700; }
+        }
+
+        @keyframes bounce {
+            0%, 20%, 50%, 80%, 100% { transform: translateY(0); }
+            40% { transform: translateY(-30px); }
+            60% { transform: translateY(-15px); }
+        }
+
+        @keyframes confetti-fall {
+            0% {
+                transform: translateY(-100vh) rotate(0deg);
+                opacity: 1;
+            }
+            100% {
+                transform: translateY(100vh) rotate(360deg);
+                opacity: 0;
+            }
+        }
+
+        @keyframes float {
+            0%, 100% { transform: translateY(0px); }
+            50% { transform: translateY(-20px); }
+        }
+
+        .slide-in {
+            animation: slideIn 1s ease-out;
+        }
+
+        @keyframes slideIn {
+            from {
+                opacity: 0;
+                transform: translateX(-100px) scale(0.8);
+            }
+            to {
+                opacity: 1;
+                transform: translateX(0) scale(1);
+            }
+        }
+
+        .cake {
+            font-size: clamp(3rem, 8vw, 4rem);
+            margin: 20px 0;
+            animation: pulse 2s infinite;
+        }
+
+        @keyframes pulse {
+            0% { transform: scale(1); }
+            50% { transform: scale(1.1); }
+            100% { transform: scale(1); }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="initial-screen" id="initialScreen">
+            <h1>✨ Ada Kejutan Spesial Untukmu! ✨</h1>
+            <button class="surprise-btn" onclick="showSurprise()" ontouchstart="">KLIK UNTUK KEJUTAN!</button>
+        </div>
+
+        <div class="birthday-content" id="birthdayContent">
+            <div class="birthday-title">🎉 SELAMAT ULANG TAHUN! 🎉</div>
+            <div class="cake">🎂</div>
+            <div class="birthday-message">
+                Barakallah fii umrik Rabina, serta mulia dalam penambahan umurnya, 
+                semoga Allah senantiasa memudahkan semua urusan dan memberikan kekuatan 
+                untuk terus maju dan berprogres serta tumbuh lebih baik. 
+                <br><br>
+                Kalau kata tulus "manusia manusia kuat itu inang" wkwkwkkw. 
+                <br><br>
+                <strong>Pokoknya happier birthday ever! 🥳🎉</strong>
+            </div>
+            <div class="birthday-emojis">🎈🎊🎁🌟🎈</div>
+            <div class="music-controls">
+                <button class="music-btn" onclick="playMusic()" ontouchstart="">🎵 Putar Lagu Happy Birthday</button>
+                <button class="music-btn" onclick="stopMusic()" ontouchstart="">⏹️ Stop Musik</button>
+            </div>
+            
+            <!-- Additional content for scrolling -->
+            <div style="margin-top: 40px; padding: 20px; background: rgba(255,255,255,0.05); border-radius: 15px;">
+                <h3 style="color: #ffd700; margin-bottom: 15px;">🌟 Semoga Tahun Ini Penuh Berkah 🌟</h3>
+                <p style="font-size: clamp(0.9rem, 2vw, 1.1rem); line-height: 1.6;">
+                    Semoga di usia yang baru ini, Inang semakin diberkahi kesehatan, kebahagiaan, 
+                    dan kesuksesan dalam segala hal. Semoga semua impian dan cita-cita tercapai, 
+                    dan selalu dikelilingi orang-orang yang menyayangi. 
+                </p>
+            </div>
+            
+            <div style="margin-top: 30px; padding: 20px; background: rgba(255,255,255,0.05); border-radius: 15px;">
+                <h3 style="color: #ff6b6b; margin-bottom: 15px;">💝 Harapan dan Doa Terbaik 💝</h3>
+                <p style="font-size: clamp(0.9rem, 2vw, 1.1rem); line-height: 1.6;">
+                    Setiap langkah yang diambil semoga selalu dimudahkan, setiap usaha yang dilakukan 
+                    semoga berbuah manis, dan setiap hari yang dijalani semoga penuh dengan senyuman 
+                    dan kebahagiaan. Happy Birthday, Inang! 🎉
+                </p>
+            </div>
+        </div>
+    </div>
+
+    <!-- Balloons -->
+    <div class="balloons" style="left: 10%; top: 20%; animation-delay: 0s;">🎈</div>
+    <div class="balloons" style="right: 10%; top: 30%; animation-delay: 1s;">🎈</div>
+    <div class="balloons" style="left: 15%; bottom: 20%; animation-delay: 2s;">🎈</div>
+    <div class="balloons" style="right: 15%; bottom: 30%; animation-delay: 0.5s;">🎈</div>
+
+    <script>
+        let audioContext;
+        let oscillator;
+        let gainNode;
+        let isPlaying = false;
+
+        // Happy Birthday melody notes (frequencies in Hz)
+        const melody = [
+            { freq: 264, duration: 500 }, // C4 - Hap-
+            { freq: 264, duration: 250 }, // C4 - py
+            { freq: 297, duration: 750 }, // D4 - Birth-
+            { freq: 264, duration: 750 }, // C4 - day
+            { freq: 352, duration: 750 }, // F4 - to
+            { freq: 330, duration: 1500 }, // E4 - you
+            
+            { freq: 264, duration: 500 }, // C4 - Hap-
+            { freq: 264, duration: 250 }, // C4 - py
+            { freq: 297, duration: 750 }, // D4 - Birth-
+            { freq: 264, duration: 750 }, // C4 - day
+            { freq: 396, duration: 750 }, // G4 - to
+            { freq: 352, duration: 1500 }, // F4 - you
+            
+            { freq: 264, duration: 500 }, // C4 - Hap-
+            { freq: 264, duration: 250 }, // C4 - py
+            { freq: 528, duration: 750 }, // C5 - Birth-
+            { freq: 440, duration: 750 }, // A4 - day
+            { freq: 352, duration: 750 }, // F4 - dear
+            { freq: 330, duration: 750 }, // E4 - Ka-
+            { freq: 297, duration: 1500 }, // D4 - inang
+            
+            { freq: 466, duration: 500 }, // Bb4 - Hap-
+            { freq: 466, duration: 250 }, // Bb4 - py
+            { freq: 440, duration: 750 }, // A4 - Birth-
+            { freq: 352, duration: 750 }, // F4 - day
+            { freq: 396, duration: 750 }, // G4 - to
+            { freq: 352, duration: 1500 }  // F4 - you
+        ];
+
+        let noteIndex = 0;
+
+        function showSurprise() {
+            document.getElementById('initialScreen').style.display = 'none';
+            const birthdayContent = document.getElementById('birthdayContent');
+            birthdayContent.style.display = 'block';
+            birthdayContent.classList.add('slide-in');
+            
+            // Enable body scroll
+            document.body.style.overflowY = 'auto';
+            
+            // Create confetti
+            createConfetti();
+            
+            // Auto play music after 1 second
+            setTimeout(() => {
+                playMusic();
+            }, 1000);
+            
+            // Smooth scroll to content after animation
+            setTimeout(() => {
+                birthdayContent.scrollIntoView({ 
+                    behavior: 'smooth', 
+                    block: 'start' 
+                });
+            }, 500);
+        }
+
+        function createConfetti() {
+            const colors = ['#ffd700', '#ff6b6b', '#4ecdc4', '#45b7d1', '#96ceb4', '#ffeaa7'];
+            const confettiCount = window.innerWidth < 768 ? 50 : 100; // Less confetti on mobile
+            
+            for (let i = 0; i < confettiCount; i++) {
+                setTimeout(() => {
+                    const confetti = document.createElement('div');
+                    confetti.classList.add('confetti');
+                    confetti.style.left = Math.random() * 100 + '%';
+                    confetti.style.backgroundColor = colors[Math.floor(Math.random() * colors.length)];
+                    confetti.style.animationDelay = Math.random() * 2 + 's';
+                    confetti.style.animationDuration = (Math.random() * 3 + 2) + 's';
+                    document.body.appendChild(confetti);
+                    
+                    setTimeout(() => {
+                        if (confetti.parentNode) {
+                            confetti.remove();
+                        }
+                    }, 5000);
+                }, i * 50);
+            }
+        }
+
+        function playMusic() {
+            if (isPlaying) return;
+            
+            try {
+                audioContext = new (window.AudioContext || window.webkitAudioContext)();
+                noteIndex = 0;
+                isPlaying = true;
+                playNextNote();
+            } catch (error) {
+                console.log('Audio not supported on this device');
+                alert('🎵 Musik tidak dapat diputar di perangkat ini, tapi kejutannya tetap spesial! 🎵');
+            }
+        }
+
+        function playNextNote() {
+            if (noteIndex >= melody.length || !isPlaying) {
+                isPlaying = false;
+                return;
+            }
+
+            const note = melody[noteIndex];
+            oscillator = audioContext.createOscillator();
+            gainNode = audioContext.createGain();
+
+            oscillator.connect(gainNode);
+            gainNode.connect(audioContext.destination);
+
+            oscillator.frequency.setValueAtTime(note.freq, audioContext.currentTime);
+            oscillator.type = 'sine';
+
+            gainNode.gain.setValueAtTime(0.3, audioContext.currentTime);
+            gainNode.gain.exponentialRampToValueAtTime(0.01, audioContext.currentTime + note.duration / 1000);
+
+            oscillator.start(audioContext.currentTime);
+            oscillator.stop(audioContext.currentTime + note.duration / 1000);
+
+            noteIndex++;
+            setTimeout(() => playNextNote(), note.duration);
+        }
+
+        function stopMusic() {
+            isPlaying = false;
+            if (oscillator) {
+                try {
+                    oscillator.stop();
+                } catch (error) {
+                    console.log('Error stopping audio');
+                }
+            }
+        }
+
+        // Add touch event listeners for better mobile interaction
+        document.addEventListener('DOMContentLoaded', function() {
+            // Prevent zoom on double tap for iOS
+            let lastTouchEnd = 0;
+            document.addEventListener('touchend', function (event) {
+                const now = (new Date()).getTime();
+                if (now - lastTouchEnd <= 300) {
+                    event.preventDefault();
+                }
+                lastTouchEnd = now;
+            }, false);
+            
+            // Handle orientation change
+            window.addEventListener('orientationchange', function() {
+                setTimeout(function() {
+                    window.scrollTo(0, 0);
+                }, 100);
+            });
+        });
+
+        // Add some sparkle effects with better mobile performance
+        let sparkleInterval = setInterval(() => {
+            if (document.getElementById('birthdayContent').style.display === 'block') {
+                // Less frequent sparkles on mobile
+                if (window.innerWidth < 768 && Math.random() > 0.5) return;
+                
+                const sparkle = document.createElement('div');
+                sparkle.innerHTML = '✨';
+                sparkle.style.position = 'absolute';
+                sparkle.style.left = Math.random() * 100 + '%';
+                sparkle.style.top = Math.random() * 100 + '%';
+                sparkle.style.fontSize = window.innerWidth < 768 ? '1.5rem' : '2rem';
+                sparkle.style.animation = 'fadeIn 2s ease-out';
+                sparkle.style.pointerEvents = 'none';
+                sparkle.style.zIndex = '1000';
+                document.body.appendChild(sparkle);
+                
+                setTimeout(() => {
+                    if (sparkle.parentNode) {
+                        sparkle.remove();
+                    }
+                }, 2000);
+            }
+        }, window.innerWidth < 768 ? 2000 : 1000);
+    </script>
+</body>
+</html>
